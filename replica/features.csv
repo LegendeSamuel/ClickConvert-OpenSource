@@ -1,0 +1,54 @@
+feature,area,priority,original,clone,notes
+Context menu entry on files (classic verb),menu,must,"FC, Converta, Convert-Z, Sorci3",no,not needed while the Win11 entry works; fallback only
+Entry in the Windows 11 top-level context menu,menu,must,ConvertIt,partial,M1: app/menu DLL in app/package MSIX (unsigned: one admin install); spike proven; production package awaiting install test
+Entry only on supported file types,menu,must,"FC, Converta",partial,GetState hides it unless a file has a known format (formats::kind_of); not yet seen in Explorer
+Multi-selection arrives as one job in one window,menu,must,"FC, Convert-Z",partial,DLL sends the whole IShellItemArray in one pipe message; untested from Explorer
+Picker window opens at the cursor,picker,must,new,yes,prewarmed hidden window; physical cursor (GetPhysicalCursorPos) + flip at monitor work area; picker::place tested
+Picker shows only targets valid for the selection,picker,must,"FC, Convert-Z",yes,formats::choices; jobs test converts every offered target
+Picker groups (image/video/audio/document/tools),picker,must,new,yes,Häufig + Bild/Video/Audio/Dokument/Werkzeuge
+Type-to-filter and full keyboard control in picker,picker,should,new,yes,replica/design/picker.js (combobox + spatial arrows); Enter tested end to end
+Favorites and recent targets on top,picker,should,new,yes,M3: own favourites (panel / settings) else defaults; recent (max 8) from settings.json
+Picker opens in under 200 ms,picker,should,new,partial,resident + prewarmed; not measured yet
+Mixed selection (images + videos),picker,should,FC,yes,M3: union of targets; files a target does not fit are skipped per row
+One-off options (quality / scale / codec),picker,should,new,yes,M3: quality + size via the options panel (gear / Alt+Enter); codec choice not offered
+Output next to the original with new extension,output,must,"all",yes,save_atomically next to the source
+Never overwrite: ask or number name (1),output,must,"ConvertIt, Convert-Z",yes,always "name (1)"; asking instead (S06) needs the settings window (M3)
+Output path template with placeholders,output,could,FC,no,(p)(f)(o)(i)(d0)(n:i)
+Post-action on input (none / archive / recycle bin),output,could,FC,no,recycle bin instead of hard delete
+Multi-page output name_2.png,output,must,ConvertIt,no,PDF -> images
+Progress per file in the window,progress,must,"FC, Convert-Z",yes,M2: one row per file (ZIP: one row); a failing file no longer stops the others
+Cancel a running job and clean the partial file,progress,must,Convert-Z,yes,M2: kills ffmpeg < 3 s, no temp file left (cancel_stops_ffmpeg_and_cleans_up)
+Watchdog for hung ffmpeg,progress,must,FC issues,yes,M2: no ffmpeg output for 60 s -> kill + clear error
+Completion toast with Show in folder,progress,should,new,partial,M3: "Im Ordner zeigen" in the window (4 s; stays while pointed at); the Windows toast has no button (plugin limit)
+Plain-language error with log link,progress,must,"FC, Convert-Z",yes,M3: German sentence + ffmpeg line in brackets; log + button
+Image formats PNG JPG WebP AVIF BMP GIF TIFF ICO,engine,must,"Converta, Convert-Z",yes,all covered by every_offered_target_converts
+ICO keeps transparency,engine,must,FC issue,yes,M2: PNG inside the ICO (BMP icon lost alpha); ico_keeps_transparency
+JPEG XL and HEIC input,engine,should,"Convert-Z, ConvertIt",no,HEIC input only
+Video MP4 MKV WebM MOV AVI GIF,engine,must,"Converta, Convert-Z",yes,tested by every_offered_target_converts
+Remux instead of re-encode when streams fit,engine,must,Convert-Z,yes,stream copy tried first for mp4/mov/m4v/mkv
+Audio MP3 M4A WAV FLAC OGG Opus,engine,must,"Converta, Convert-Z",yes,tested
+Extract audio from video,engine,must,"all",yes,tested
+GPU video encoding (NVENC/AMF/QSV),engine,could,Convert-Z,no,FC issue Allow use of GPU
+Video/GIF to still image with frame picker,engine,should,Converta,partial,still frame via ffmpeg thumbnail; frame picker S08 later
+Images to one PDF,engine,should,new,yes,M3: MergePDF tile for 2+ images; one page per image; named after the folder
+PDF pages to images,engine,should,"Converta, FC",no,
+Office to PDF via LibreOffice or Word,engine,could,"Converta, ConvertIt",no,large dependency
+ZIP any selection,engine,should,new,yes,archive.rs
+Compress / resize presets,presets,should,FC,yes,M3: options + "Als Preset speichern"; presets show as their own group when the input types fit
+Custom presets editor,presets,should,FC,partial,M3: create in the picker; delete in settings; no rename/reorder/edit yet
+Missing tool: download or pick path,setup,must,"Converta, Convert-Z",yes,not needed: ffmpeg is bundled in the MSIX
+Settings window,settings,should,FC,yes,M3: tray "Einstellungen…" or picker header: presets; favourites; recent; aurora motion; log; about
+Dark mode following Windows,settings,must,FC issues,yes,color-scheme light dark + light-dark() tokens
+German and English UI,settings,should,FC,no,German only so far
+Installer and clean uninstall,setup,must,"all",partial,app/package build-msix.ps1 + install.ps1/uninstall.ps1 (admin)
+Per-user install without admin,setup,should,Convert-Z,no,needs a code signing certificate
+Convert a whole folder,engine,could,FC issue,no,
+Image to SVG vectorization,engine,could,Sorci3,no,
+Ebooks via Calibre,engine,could,ConvertIt,no,
+3D / CAD formats,engine,could,Converta,no,niche
+Online / cloud conversion,scope,skip,-,no,contradicts local-only promise
+OCR,scope,skip,-,no,ConvertIt also leaves it out
+CD audio ripping,scope,skip,FC,no,legacy
+DRM media,scope,skip,-,no,
+HEVC / HEIC encoding,scope,skip,-,no,patents; input only
+Copying code of GPL/AGPL references,scope,skip,-,no,clean-room: behaviour only

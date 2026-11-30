@@ -1,0 +1,12 @@
+/* App-only layout: the native window (Win11 rounded corners + shadow) frames the picker, so the
+   component's own border/radius/shadow are dropped and it fills the window. */
+html, body { margin: 0; background: var(--aurora-bg); overflow: hidden; color-scheme: dark; }
+.picker { inline-size: 100%; border: 0; border-radius: 0; box-shadow: none; }
+#choose, #work { display: flex; flex-direction: column; min-block-size: 0; }
+.picker__head { grid-template-columns: 32px 1fr auto; }
+.picker__settings { inline-size: var(--control); padding: 0; display: grid; place-items: center; }
+#panel { border-block-start: 0; }
+#work { padding-block-end: 0; flex: 1; }
+/* many files: only the list scrolls, summary and buttons stay put */
+#rows { flex: 1; min-block-size: 0; padding-block: 2px; }
+#error { padding: 0 var(--pad); margin: var(--s2) 0 0; }

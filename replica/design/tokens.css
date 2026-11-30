@@ -1,0 +1,84 @@
+/* Mirrors tokens.json. Change values there first, run contrast.py, then mirror here.
+   Runtime is WebView2 evergreen (Chromium >= 123), so light-dark() is used without a prefers-color-scheme fallback.
+   No Tailwind: the stack is plain DOM/CSS (architecture.md); components use these vars directly. */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#f3f3f3, #202020);
+  --surface: light-dark(#fbfbfb, #2b2b2b);
+  --surface-raised: light-dark(#ffffff, #323232);
+  --surface-hover: light-dark(#eaeaea, #3a3a3a);
+  --border: light-dark(#e0e0e0, #3d3d3d);
+  --border-input: light-dark(#8a8a8a, #8f8f8f);
+  --text: light-dark(#1b1b1b, #f3f3f3);
+  --text-muted: light-dark(#5c5c5c, #b4b4b4);
+  --accent: light-dark(#0a5fc2, #79b4ff);
+  --accent-soft: light-dark(#dbe8f8, #1f3654);
+  --on-accent: light-dark(#ffffff, #0b1220);
+  --on-accent-soft: light-dark(#0a3d7a, #cfe3ff);
+  --danger: light-dark(#b42318, #ff8a80);
+  --success: light-dark(#0e7a2b, #6fd08c);
+  --warning: light-dark(#8a5300, #f2c25b);
+  --track: light-dark(#d4d4d4, #4a4a4a);
+
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+
+  --text-caption: 400 12px/16px var(--font-sans);
+  --text-body: 400 14px/20px var(--font-sans);
+  --text-body-strong: 600 14px/20px var(--font-sans);
+  --text-tile: 600 15px/20px var(--font-display);
+  --text-subtitle: 600 20px/28px var(--font-display);
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s7: 32px;
+
+  --radius-control: 4px;
+  --radius-tile: 6px;
+  --radius-window: 8px;
+
+  --shadow-flyout: 0 8px 16px rgba(0, 0, 0, .14);
+
+  --picker-width: 400px;
+  --picker-max-height: 480px;
+  --picker-header: 52px;
+  --control: 32px;
+  --tile-min: 84px;
+  --tile-height: 56px;
+  --pad: 12px;
+  --gap: 8px;
+
+  --dur-fast: 83ms;
+  --dur-base: 167ms;
+  --ease: cubic-bezier(0, 0, 0, 1);
+  --ease-exit: cubic-bezier(1, 0, 1, 1);
+
+  accent-color: var(--accent);
+
+  /* Aurora look (picker): see tokens.json color.aurora + glass */
+  --aurora-bg: #050507;
+  --aurora-text: #f5f5f7;
+  --aurora-text-muted: #c8c8d0;
+  --aurora-accent: #8ab4ff;
+  --aurora-on-accent: #06080d;
+  --glass-tint: rgba(0, 0, 0, .30);
+  --glass-tint-hover: rgba(255, 255, 255, .08);
+  --glass-tint-active: rgba(255, 255, 255, .14);
+  --glass-edge: rgba(255, 255, 255, .18);
+  --glass-edge-strong: rgba(255, 255, 255, .34);
+  --glass-scrim: rgba(0, 0, 0, .30);
+  --glass-blur: 18px;
+  --glass-radius-tile: 14px;
+  --glass-radius-field: 12px;
+  --aurora-opacity: .85;
+  --aurora-blur: 40px;
+  --aurora-drift: 16s;
+}
+
+/* Theme override from settings (S09): system | light | dark */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; }
+}

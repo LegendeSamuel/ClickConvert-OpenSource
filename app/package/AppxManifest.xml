@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One package for everything: ClickConvert.exe (tray app + picker), clickconvert_menu.dll (context menu entry),
+     ffmpeg.exe. Unsigned: the OID in Publisher allows Add-AppxPackage -AllowUnsigned (admin, all users; see
+     spike/win11-menu/README.md). With a real certificate, replace Publisher with its subject. -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+  xmlns:desktop5="http://schemas.microsoft.com/appx/manifest/desktop/windows10/5"
+  xmlns:desktop6="http://schemas.microsoft.com/appx/manifest/desktop/windows10/6"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap10 desktop desktop4 desktop5 desktop6 com rescap">
+  <Identity Name="ClickConvert" Publisher="CN=ClickConvert, OID.2.25.311729368913984317654407730594956997722=1" Version="0.3.1.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>ClickConvert</DisplayName>
+    <PublisherDisplayName>ClickConvert</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <!-- Real %LOCALAPPDATA% (logs, later settings) instead of the per-package copy, so Explorer can open the log folder.
+         Needs the unvirtualizedResources capability below. -->
+    <desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="de-de" />
+  </Resources>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <rescap:Capability Name="unvirtualizedResources" />
+  </Capabilities>
+  <Applications>
+    <Application Id="ClickConvert" Executable="clickconvert.exe" uap10:RuntimeBehavior="packagedClassicApp" uap10:TrustLevel="mediumIL">
+      <uap:VisualElements AppListEntry="none" DisplayName="ClickConvert" Description="Dateien per Rechtsklick konvertieren"
+        BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <desktop:Extension Category="windows.startupTask">
+          <desktop:StartupTask TaskId="ClickConvertTray" Enabled="true" DisplayName="ClickConvert" />
+        </desktop:Extension>
+        <desktop4:Extension Category="windows.fileExplorerContextMenus">
+          <desktop4:FileExplorerContextMenus>
+            <desktop5:ItemType Type="*">
+              <desktop5:Verb Id="ClickConvertConvert" Clsid="FBB8AF81-3080-481A-AC98-49F1BED40AAD" />
+            </desktop5:ItemType>
+          </desktop4:FileExplorerContextMenus>
+        </desktop4:Extension>
+        <com:Extension Category="windows.comServer" uap10:RuntimeBehavior="packagedClassicApp">
+          <com:ComServer>
+            <com:SurrogateServer DisplayName="ClickConvert menu">
+              <com:Class Id="FBB8AF81-3080-481A-AC98-49F1BED40AAD" Path="clickconvert_menu.dll" ThreadingModel="STA" />
+            </com:SurrogateServer>
+          </com:ComServer>
+        </com:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+</Package>

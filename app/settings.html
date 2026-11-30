@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<title>ClickConvert – Einstellungen</title>
+</head>
+<body class="settings">
+  <main>
+    <h1>Einstellungen</h1>
+
+    <section aria-labelledby="h-presets">
+      <h2 id="h-presets">Presets</h2>
+      <p class="hint">Entstehen im Auswahlfenster über das Regler-Symbol an einer Kachel → „Als Preset speichern“.</p>
+      <ul class="list" id="presets"></ul>
+      <p class="empty" id="presets-empty" hidden>Noch keine Presets.</p>
+    </section>
+
+    <section aria-labelledby="h-favs">
+      <h2 id="h-favs">Favoriten</h2>
+      <p class="hint">Stehen im Auswahlfenster ganz oben. Ohne eigene Favoriten zeigt ClickConvert passende Vorschläge.</p>
+      <ul class="list" id="favorites"></ul>
+      <p class="empty" id="favorites-empty" hidden>Keine Favoriten.</p>
+    </section>
+
+    <section aria-labelledby="h-recent">
+      <h2 id="h-recent">Zuletzt verwendet</h2>
+      <p class="hint" id="recent"></p>
+      <button class="btn" id="recent-clear" type="button">Liste leeren</button>
+    </section>
+
+    <section aria-labelledby="h-look">
+      <h2 id="h-look">Darstellung</h2>
+      <label class="check"><input type="checkbox" id="animations"> Aurora im Auswahlfenster bewegen</label>
+      <p class="hint">Mit „Animationen anzeigen“ aus in den Windows-Einstellungen steht sie immer still.</p>
+    </section>
+
+    <section aria-labelledby="h-log">
+      <h2 id="h-log">Fehlerprotokoll</h2>
+      <button class="btn" id="log" type="button">Log-Ordner öffnen</button>
+    </section>
+
+    <section aria-labelledby="h-about">
+      <h2 id="h-about">Über</h2>
+      <p class="hint">ClickConvert konvertiert lokal, ohne Upload. Für Video, Audio und Bilder nutzt es
+        FFmpeg (ffmpeg.org, GPL-Build, liegt im Programmordner).</p>
+    </section>
+    <p class="status" id="status" role="status"></p>
+  </main>
+  <script type="module" src="/src/settings.js"></script>
+</body>
+</html>

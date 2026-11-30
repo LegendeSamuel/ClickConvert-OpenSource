@@ -1,0 +1,17 @@
+node_modules/
+dist/
+app/src-tauri/target/
+app/src-tauri/gen/
+*.log
+test-files/
+app/app-icon.png
+target/
+ACTIVE_STATE.md
+.claude/
+graphify-out/
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key

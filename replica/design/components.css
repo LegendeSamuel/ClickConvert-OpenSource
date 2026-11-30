@@ -1,0 +1,304 @@
+/* ClickConvert picker components. Uses only tokens.css vars. Specs: components.md. */
+*, *::before, *::after { box-sizing: border-box; }
+/* Components set display (grid/flex), which would otherwise beat the hidden attribute used by the filter */
+[hidden] { display: none !important; }
+
+.picker {
+  inline-size: var(--picker-width);
+  max-block-size: var(--picker-max-height);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--text-body);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-window);
+  box-shadow: var(--shadow-flyout);
+  overflow: clip;
+}
+
+.picker__head {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: var(--s3);
+  align-items: center;
+  min-block-size: var(--picker-header);
+  padding: var(--s2) var(--pad);
+}
+.picker__icon { inline-size: 32px; block-size: 32px; color: var(--text-muted); }
+.picker__title { font: var(--text-body-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+.picker__meta { font: var(--text-caption); color: var(--text-muted); margin: 0; }
+
+.search {
+  position: relative;
+  margin: 0 var(--pad) var(--s2);
+}
+.search svg {
+  position: absolute; inset-block: 0; inset-inline-start: 10px; margin-block: auto;
+  inline-size: 16px; block-size: 16px; color: var(--text-muted); pointer-events: none;
+}
+.field, .search input {
+  inline-size: 100%;
+  block-size: var(--control);
+  padding: 0 var(--s3);
+  font: var(--text-body);
+  color: var(--text);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-control);
+}
+.search input { padding-inline-start: 34px; }
+.field:focus-visible, .search input:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+.field[aria-invalid="true"] { border-color: var(--danger); }
+.field__hint { font: var(--text-caption); color: var(--text-muted); }
+.field__hint--error { color: var(--danger); }
+
+.choices {
+  overflow-y: auto;
+  padding: 0 var(--pad) var(--pad);
+  scrollbar-color: var(--border-input) transparent;
+}
+.group__label { font: var(--text-caption); color: var(--text-muted); margin: var(--s3) 0 var(--s2); }
+.group__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--tile-min), 1fr));
+  gap: var(--gap);
+}
+.choices__empty { font: var(--text-body); color: var(--text-muted); padding: var(--s4) 0; text-align: center; }
+
+.tile {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-block-size: var(--tile-height);
+  padding: var(--s2) 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tile);
+  cursor: default;
+  user-select: none;
+  transition: background-color var(--dur-fast) var(--ease), scale var(--dur-fast) var(--ease);
+}
+.tile:hover { background: var(--surface-hover); }
+.tile:active { scale: .98; }
+.tile[aria-selected="true"] {
+  background: var(--accent-soft);
+  color: var(--on-accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  border-color: transparent;
+}
+.tile[aria-disabled="true"] { opacity: .45; }
+.tile__name { font: var(--text-tile); }
+.tile__hint { font: var(--text-caption); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* leave room for the gear button that appears on hover/active */
+.tile:hover .tile__hint, .tile[aria-selected="true"] .tile__hint { padding-inline-end: 20px; }
+.tile[aria-selected="true"] .tile__hint { color: inherit; }
+.tile__fav {
+  position: absolute; inset-block-start: 6px; inset-inline-end: 6px;
+  inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--accent);
+}
+.tile__gear {
+  position: absolute; inset-block-end: 4px; inset-inline-end: 4px;
+  inline-size: 24px; block-size: 24px; padding: 4px;
+  border: 0; border-radius: var(--radius-control); background: transparent; color: inherit;
+  opacity: 0;
+}
+.tile:hover .tile__gear, .tile[aria-selected="true"] .tile__gear, .tile__gear:focus-visible { opacity: 1; }
+.tile__gear:hover { background: var(--surface-hover); }
+
+.panel {
+  border-block-start: 1px solid var(--border);
+  padding: var(--s3) var(--pad) var(--pad);
+  display: grid;
+  gap: var(--s3);
+  background: var(--surface);
+}
+.panel__title { font: var(--text-body-strong); margin: 0; }
+.panel__row { display: grid; gap: var(--s1); }
+.panel__row label { font: var(--text-caption); color: var(--text-muted); }
+.panel input[type="range"] { inline-size: 100%; }
+
+.actions { display: flex; justify-content: flex-end; gap: var(--s2); }
+
+.btn {
+  block-size: var(--control);
+  padding: 0 var(--s3);
+  font: var(--text-body-strong);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text);
+  cursor: default;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--surface-hover); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn:disabled { opacity: .45; }
+.btn--primary { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.btn--primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+.btn--subtle { background: transparent; border-color: transparent; }
+
+.progress-list { list-style: none; margin: 0; padding: 0 var(--pad); display: grid; gap: var(--s3); overflow-y: auto; }
+.progress-summary { font: var(--text-body-strong); padding: var(--s2) var(--pad); margin: 0; }
+.prow { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--s3); }
+.prow__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prow__state { font: var(--text-caption); color: var(--text-muted); }
+.prow--done .prow__state { color: var(--success); }
+.prow--failed .prow__state { color: var(--danger); }
+.prow progress { grid-column: 1 / -1; }
+
+progress {
+  --progress-bar-fill: var(--accent);
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  inline-size: 100%;
+  block-size: 4px;
+  border-radius: 2px;
+  background: var(--track);
+  container-type: inline-size;
+  --progress-bar-indeterminate-size: 30%;
+  --progress-bar-indeterminate-animation-duration: 1.5s;
+  @media (prefers-reduced-motion: reduce) { --progress-bar-indeterminate-animation-duration: 10s; }
+}
+progress:indeterminate {
+  --progress-bar-animation: progress-bar-indeterminate var(--progress-bar-indeterminate-animation-duration) infinite linear;
+}
+.prow--failed progress { --progress-bar-fill: var(--danger); }
+.prow--done progress { --progress-bar-fill: var(--success); }
+progress::-webkit-progress-bar { background: transparent; }
+progress::-webkit-progress-value {
+  background: var(--progress-bar-fill);
+  border-radius: 2px;
+  transition: inline-size .3s;
+  animation: var(--progress-bar-animation, none);
+}
+@keyframes progress-bar-indeterminate {
+  from, to { inline-size: var(--progress-bar-indeterminate-size); margin-right: auto; }
+  from { translate: -100%; }
+  to { translate: 100cqi; }
+}
+
+.foot { display: flex; justify-content: flex-end; gap: var(--s2); padding: var(--s3) var(--pad); border-block-start: 1px solid var(--border); }
+
+dialog.dlg {
+  inline-size: min(380px, calc(100% - 32px));
+  padding: var(--s4);
+  color: var(--text);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-window);
+  box-shadow: var(--shadow-flyout);
+}
+dialog.dlg::backdrop { background: rgb(0 0 0 / .3); }
+.dlg__title { font: var(--text-body-strong); margin: 0 0 var(--s2); }
+.dlg__log {
+  font: 400 12px/16px var(--font-mono); color: var(--text-muted);
+  background: var(--bg); border-radius: var(--radius-control);
+  padding: var(--s2); max-block-size: 8lh; overflow: auto; white-space: pre-wrap; margin: var(--s2) 0;
+}
+
+.check { display: flex; gap: var(--s2); align-items: center; font: var(--text-body); }
+
+/* ---------- Aurora look: deep black, drifting colour light, glass tiles ----------
+   Markup: <section class="picker picker--aurora"><div class="aurora" aria-hidden="true"></div> ...content </section>
+   Contrast is checked against the brightest blob under the scrim (tokens.json color.aurora). */
+.picker--aurora {
+  color-scheme: dark;
+  --bg: var(--aurora-bg);
+  --text: var(--aurora-text);
+  --text-muted: var(--aurora-text-muted);
+  --accent: var(--aurora-accent);
+  --on-accent: var(--aurora-on-accent);
+  --border: var(--glass-edge);
+  position: relative;
+  isolation: isolate;
+  background: var(--aurora-bg);
+  color: var(--aurora-text);
+  border-color: var(--glass-edge);
+}
+.picker--aurora > :not(.aurora) { position: relative; z-index: 1; }
+
+.aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+/* ::before = the light, ::after = the scrim painted on top of it (keeps text contrast in the worst case) */
+.aurora::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  opacity: var(--aurora-opacity);
+  filter: blur(var(--aurora-blur));
+  background:
+    radial-gradient(40% 30% at 25% 30%, oklch(75% 0.2 160), transparent 70%),
+    radial-gradient(35% 28% at 70% 25%, oklch(65% 0.24 300), transparent 70%),
+    radial-gradient(30% 25% at 55% 70%, oklch(70% 0.2 220), transparent 70%),
+    radial-gradient(30% 24% at 80% 65%, oklch(68% 0.25 350), transparent 70%),
+    radial-gradient(28% 22% at 20% 75%, oklch(80% 0.17 120), transparent 70%);
+}
+.aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--glass-scrim);
+}
+/* Motion only when the user has not asked for less; static aurora otherwise (still pretty, never moving).
+   .picker--still is the in-app switch (settings), WCAG 2.2.2 "Pause, Stop, Hide". */
+@media (prefers-reduced-motion: no-preference) {
+  .picker--aurora:not(.picker--still) .aurora::before { animation: aurora-drift var(--aurora-drift) ease-in-out infinite alternate; }
+}
+@keyframes aurora-drift {
+  0%   { translate: -8% -5%; rotate: 0deg;   scale: 1; }
+  33%  { translate: 6% 2%;   rotate: 14deg;  scale: 1.15; }
+  66%  { translate: -4% 7%;  rotate: -10deg; scale: 1.05; }
+  100% { translate: 8% -3%;  rotate: 6deg;   scale: 1.12; }
+}
+
+.picker--aurora .tile {
+  background: var(--glass-tint);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--glass-radius-tile);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.picker--aurora .tile:hover { background: var(--glass-tint-hover); border-color: var(--glass-edge-strong); }
+.picker--aurora .tile[aria-selected="true"] {
+  background: var(--glass-tint-active);
+  color: var(--aurora-text);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--aurora-accent), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.picker--aurora .tile__hint { color: var(--aurora-text-muted); }
+/* Text lying directly on the aurora gets full text colour: muted grey fails AA over the brightest blob. */
+.picker--aurora .group__label, .picker--aurora .picker__meta, .picker--aurora .choices__empty { color: var(--aurora-text); }
+.picker--aurora .group__label { font-weight: 600; }
+.picker--aurora .search svg { z-index: 1; } /* the glass input is its own stacking context and would cover the icon */
+.picker--aurora .tile:hover .tile__hint { color: var(--aurora-text); }
+.picker--aurora .search input, .picker--aurora .field {
+  background: var(--glass-tint);
+  border: 1px solid var(--glass-edge-strong);
+  border-radius: var(--glass-radius-field);
+  backdrop-filter: blur(var(--glass-blur));
+  color: var(--aurora-text);
+}
+.picker--aurora .search input::placeholder { color: var(--aurora-text-muted); }
+.picker--aurora .btn {
+  background: var(--glass-tint);
+  border-color: var(--glass-edge-strong);
+  border-radius: var(--glass-radius-field);
+  backdrop-filter: blur(var(--glass-blur));
+}
+.picker--aurora .btn:hover { background: var(--glass-tint-hover); }
+.picker--aurora .btn--primary { background: var(--aurora-accent); color: var(--aurora-on-accent); border-color: transparent; }
+.picker--aurora .panel, .picker--aurora .foot { background: transparent; border-color: var(--glass-edge); }
+.picker--aurora progress { background: rgba(255, 255, 255, .14); }
+.picker--aurora .choices { scrollbar-width: thin; scrollbar-color: var(--glass-edge-strong) transparent; }
+
+@media (forced-colors: active) {
+  .aurora { display: none; }
+  .tile[aria-selected="true"] { outline: 2px solid Highlight; }
+}
