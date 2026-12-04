@@ -68,6 +68,10 @@ To remove the package, run `app\package\uninstall.ps1` from an Administrator Pow
 
 The Windows 11 Explorer integration requires a manual check after installation. Test the menu on a supported file and with a mixed selection. Open Settings from the tray icon. Automated tests do not exercise Explorer's package registration.
 
+## Developer documentation
+
+Architecture, design decisions, runbooks and the project history are documented in German: start with [AGENTS.md](AGENTS.md), then [docs/](docs/INDEX.md).
+
 ## Licensing
 
 ClickConvert source is licensed under GPL-3.0-or-later. Third-party components retain their own licenses. FFmpeg is not included in this source repository. Read [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before building or distributing a package.
